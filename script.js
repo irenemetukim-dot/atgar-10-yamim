@@ -6,9 +6,16 @@ const CONFIG = {
   phoneDisplay: "054-2559279",
   // תאריך פתיחת המחזור הבא. מתעדכן בכל המקומות בדף
   nextCycleDate: "1.12.26",
+  // הקישור לדף הסליקה של PayMe. כל עוד הוא ריק, הכפתור נשאר בדף (תצוגה מקדימה בלבד)
+  paymeUrl: "",
 };
 
 document.documentElement.classList.add("js");
+
+/* כפתורי ההצטרפות מובילים לדף הסליקה של PayMe */
+if (CONFIG.paymeUrl) {
+  document.querySelectorAll(".js-pay").forEach((a) => { a.href = CONFIG.paymeUrl; });
+}
 
 /* תאריך המחזור הבא */
 document.querySelectorAll(".js-next-date").forEach((el) => {

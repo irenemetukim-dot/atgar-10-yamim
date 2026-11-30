@@ -1230,3 +1230,11 @@ dialog.policy::backdrop { background: rgba(30, 15, 22, .6); }
 .legal li { margin-bottom: 6px; }
 .legal__date { color: var(--muted); font-size: .9rem; }
 .legal__back { display: inline-block; margin-top: 28px; color: var(--berry-deep); font-weight: 700; }
+/* ===== גרסת PayMe (30.11.26): כרטיס הצטרפות במקום הטופס ===== */
+.join-card { max-width: 520px; margin-inline: auto; text-align: center; }
+.join-card__name { font-family: var(--f-display); font-weight: 700; color: var(--gold-deep); font-size: 1.15rem; margin: 0; }
+.join-card__price { font-family: var(--f-display); font-weight: 800; letter-spacing: -.02em; color: var(--berry); font-size: clamp(3rem, 2.4rem + 2.5vw, 4rem); line-height: 1.1; margin: 4px 0 2px; }
+.join-card__day { color: var(--muted); font-weight: 600; margin-bottom: 20px; }
+.join-card .checks { margin: 0 auto 20px; }
+.join-card__date { display: inline-flex; align-items: center; gap: 10px; background: var(--blush); border: 1px solid var(--line); border-radius: 999px; padding: 8px 18px; margin: 0 0 22px; }
+.join-card__date svg { color: var(--gold-deep); }
