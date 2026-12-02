@@ -1238,3 +1238,10 @@ dialog.policy::backdrop { background: rgba(30, 15, 22, .6); }
 .join-card .checks { margin: 0 auto 20px; }
 .join-card__date { display: inline-flex; align-items: center; gap: 10px; background: var(--blush); border: 1px solid var(--line); border-radius: 999px; padding: 8px 18px; margin: 0 0 22px; }
 .join-card__date svg { color: var(--gold-deep); }
+/* הצהרה + תיבת סימון לפני התשלום */
+.dd-box { text-align: start; background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; margin: 0 0 18px; }
+.dd-box__text { font-size: .92rem; line-height: 1.6; color: var(--muted); margin: 0 0 12px; }
+.dd-box__check { display: flex; align-items: center; gap: 10px; font-weight: 700; color: var(--ink); cursor: pointer; }
+.dd-box__check input { width: 22px; height: 22px; flex: none; accent-color: var(--gold-deep); cursor: pointer; }
+.dd-box__error { margin: 10px 0 0; font-size: .9rem; font-weight: 700; color: var(--berry-deep, #9b1c31); }
+.btn.is-locked { opacity: .55; }

@@ -744,11 +744,22 @@
         <span>המחזור הבא נפתח ב-<strong class="js-next-date">17.12.26</strong></span>
       </p>
 
-      <a class="btn btn--wide js-pay" href="#form">
+      <!-- הצהרה + תיבת סימון לפני מעבר לתשלום (נוסח שנמסר, בלי שינוי) -->
+      <div class="dd-box">
+        <p class="dd-box__text">הרשו לי לעזור לכם להשיג את מטרותיכם- ללקוחות יש סיכוי טוב יותר להשיג את מטרותיהם עם המוצרים הנכונים, מערכת יחסים עם חבר הרבלייף העצמאי שלהם, ולהיות חלק מקהילה. אם ברצונכם לקבל תמיכה מותאמת אישית להשגת מטרותיכם, אנא צרו עמי קשר בשימוש בפרטים לעיל. להמשך, לחצו כאן</p>
+        <label class="dd-box__check">
+          <input type="checkbox" class="js-dd-check">
+          <span>קראתי את ההצהרה ואני מאשרת</span>
+        </label>
+        <p class="dd-box__error js-dd-error" role="alert" hidden>כדי להמשיך לתשלום, צריך לסמן את תיבת האישור</p>
+      </div>
+
+      <a class="btn btn--wide js-pay is-locked" href="#form" aria-disabled="true">
         <svg aria-hidden="true"><use href="#i-lock"/></svg>
         אני מצטרפת לאתגר
       </a>
       <p class="cta-note cta-note--center">מעבר לתשלום מאובטח ב-PayMe.<br>
+      אפשרות להחזר כספי תוך 30 יום.<br>
       מיד אחרי התשלום תקבלי ממני הודעה עם כל הצעדים הבאים.</p>
     </div>
   </div>

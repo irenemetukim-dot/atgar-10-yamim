@@ -17,6 +17,31 @@ if (CONFIG.paymeUrl) {
   document.querySelectorAll(".js-pay").forEach((a) => { a.href = CONFIG.paymeUrl; });
 }
 
+/* מעבר לתשלום רק אחרי סימון תיבת האישור של ההצהרה */
+(function () {
+  const check = document.querySelector(".js-dd-check");
+  const error = document.querySelector(".js-dd-error");
+  const payButtons = document.querySelectorAll(".js-pay");
+  if (!check) return;
+  const sync = () => {
+    payButtons.forEach((a) => {
+      a.classList.toggle("is-locked", !check.checked);
+      a.setAttribute("aria-disabled", check.checked ? "false" : "true");
+    });
+    if (check.checked && error) error.hidden = true;
+  };
+  check.addEventListener("change", sync);
+  payButtons.forEach((a) => {
+    a.addEventListener("click", (e) => {
+      if (check.checked) return;
+      e.preventDefault();
+      if (error) error.hidden = false;
+      check.focus();
+    });
+  });
+  sync();
+})();
+
 /* תאריך המחזור הבא */
 document.querySelectorAll(".js-next-date").forEach((el) => {
   el.textContent = CONFIG.nextCycleDate;
