@@ -10,7 +10,7 @@ const CONFIG = {
   paymeUrl: "https://live.payme.io/sale/template/SALE1796-218383A8-JCHTMZS9-FOEQUYQH",
   // כתובת הגשר ב-Google Apps Script שיוצר תשלום עם הפניה לדף התודה.
   // כל עוד היא ריקה (או לא עונה), הכפתור משתמש בקישור הקבוע שלמעלה
-  paymeBridgeUrl: "",
+  paymeBridgeUrl: "https://script.google.com/macros/s/AKfycbw6EKRKu2uFyhJGGzQdIUl94x0XvsD2YDq8WfGEGv2u-_KA0DU0gf57SDekBYfjLnHz/exec",
   // מחיר האתגר לדיווח לפיקסל (רכישה)
   challengePrice: 299,
 };
