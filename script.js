@@ -7,7 +7,7 @@ const CONFIG = {
   // תאריך פתיחת המחזור הבא. מתעדכן בכל המקומות בדף
   nextCycleDate: "1.12.26",
   // הקישור לדף הסליקה של PayMe. כל עוד הוא ריק, הכפתור נשאר בדף (תצוגה מקדימה בלבד)
-  paymeUrl: "",
+  paymeUrl: "https://live.payme.io/sale/template/SALE1796-218383A8-JCHTMZS9-FOEQUYQH",
 };
 
 document.documentElement.classList.add("js");
