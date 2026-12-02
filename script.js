@@ -6,9 +6,82 @@ const CONFIG = {
   phoneDisplay: "054-2559279",
   // תאריך פתיחת המחזור הבא. מתעדכן בכל המקומות בדף
   nextCycleDate: "17.12.26",
+  // הקישור לדף הסליקה של PayMe. כל עוד הוא ריק, הכפתור נשאר בדף (תצוגה מקדימה בלבד)
+  paymeUrl: "https://live.payme.io/sale/template/SALE1796-218383A8-JCHTMZS9-FOEQUYQH",
+  // כתובת הגשר ב-Google Apps Script שיוצר תשלום עם הפניה לדף התודה.
+  // כל עוד היא ריקה (או לא עונה), הכפתור משתמש בקישור הקבוע שלמעלה
+  paymeBridgeUrl: "https://script.google.com/macros/s/AKfycbw6EKRKu2uFyhJGGzQdIUl94x0XvsD2YDq8WfGEGv2u-_KA0DU0gf57SDekBYfjLnHz/exec",
+  // מחיר האתגר לדיווח לפיקסל (רכישה)
+  challengePrice: 299,
 };
 
+/* שליחת אירוע לפיקסל, רק אם הפיקסל נטען (כלומר רק אחרי אישור עוגיות) */
+function trackPixel(name, params, options) {
+  try { if (typeof window.fbq === "function") window.fbq("track", name, params || {}, options || {}); } catch (e) { /* */ }
+}
+
 document.documentElement.classList.add("js");
+
+/* כפתורי ההצטרפות מובילים לדף הסליקה של PayMe */
+if (CONFIG.paymeUrl) {
+  document.querySelectorAll(".js-pay").forEach((a) => { a.href = CONFIG.paymeUrl; });
+}
+
+/* מעבר לתשלום רק אחרי סימון תיבת האישור של ההצהרה */
+(function () {
+  const check = document.querySelector(".js-dd-check");
+  const error = document.querySelector(".js-dd-error");
+  const payButtons = document.querySelectorAll(".js-pay");
+  if (!check) return;
+  const sync = () => {
+    payButtons.forEach((a) => {
+      a.classList.toggle("is-locked", !check.checked);
+      a.setAttribute("aria-disabled", check.checked ? "false" : "true");
+    });
+    if (check.checked && error) error.hidden = true;
+  };
+  check.addEventListener("change", sync);
+  let busy = false;
+  payButtons.forEach((a) => {
+    a.addEventListener("click", (e) => {
+      if (!check.checked) {
+        e.preventDefault();
+        if (error) error.hidden = false;
+        check.focus();
+        return;
+      }
+      trackPixel("InitiateCheckout", { value: CONFIG.challengePrice, currency: "ILS" });
+      if (!CONFIG.paymeBridgeUrl) return; // הקישור הקבוע (בלי הפניה לדף תודה)
+      e.preventDefault();
+      if (busy) return;
+      busy = true;
+      a.classList.add("is-busy");
+      const fallback = () => { window.location.href = CONFIG.paymeUrl; };
+      const timer = setTimeout(fallback, 8000);
+      fetch(CONFIG.paymeBridgeUrl + "?action=pay")
+        .then((r) => r.json())
+        .then((d) => {
+          clearTimeout(timer);
+          if (d && d.ok && d.url) window.location.href = d.url; else fallback();
+        })
+        .catch(() => { clearTimeout(timer); fallback(); });
+    });
+  });
+  sync();
+})();
+
+/* דף התודה: רכישה מדווחת לפיקסל רק אחרי חזרה מתשלום מוצלח ב-PayMe, ופעם אחת לכל עסקה */
+(function () {
+  const q = new URLSearchParams(window.location.search);
+  if (q.get("payme_status") !== "success") return;
+  const saleId = q.get("payme_sale_id");
+  if (!saleId) return;
+  const key = "purchase_sent_" + saleId;
+  try { if (localStorage.getItem(key)) return; } catch (e) { /* */ }
+  if (typeof window.fbq !== "function") return; // אין אישור עוגיות: לא מדווחים
+  trackPixel("Purchase", { value: CONFIG.challengePrice, currency: "ILS", content_name: "אתגר 10 ימים" }, { eventID: saleId });
+  try { localStorage.setItem(key, "1"); } catch (e) { /* */ }
+})();
 
 /* תאריך המחזור הבא */
 document.querySelectorAll(".js-next-date").forEach((el) => {
