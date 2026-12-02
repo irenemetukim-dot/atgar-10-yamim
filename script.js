@@ -5,7 +5,7 @@ const CONFIG = {
   // מספר הטלפון להצגה בראש הדף ובתחתית (חובה לפי מחלקת האתיקה של הרבלייף). למשל: 050-1234567
   phoneDisplay: "054-2559279",
   // תאריך פתיחת המחזור הבא. מתעדכן בכל המקומות בדף
-  nextCycleDate: "1.12.26",
+  nextCycleDate: "17.12.26",
 };
 
 document.documentElement.classList.add("js");
