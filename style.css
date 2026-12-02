@@ -1245,3 +1245,4 @@ dialog.policy::backdrop { background: rgba(30, 15, 22, .6); }
 .dd-box__check input { width: 22px; height: 22px; flex: none; accent-color: var(--gold-deep); cursor: pointer; }
 .dd-box__error { margin: 10px 0 0; font-size: .9rem; font-weight: 700; color: var(--berry-deep, #9b1c31); }
 .btn.is-locked { opacity: .55; }
+.btn.is-busy { opacity: .7; cursor: progress; pointer-events: none; }
