@@ -249,19 +249,21 @@ if (form) {
     // כי בטלפון וואטסאפ נפתח מיד כאפליקציה והדף "קופא" לפני שהאירוע נשלח.
     let left = false;
     const goToWhatsApp = () => { if (!left) { left = true; window.location.href = url; } };
+    // איזה אירוע נשלח: בדף הפרטים "ליד" (data-pixel-event="Lead"), בשאר "יצירת קשר"
+    const pixelEvent = form.dataset.pixelEvent || "Contact";
 
     if (!form.dataset.contactSent && typeof window.fbq === "function") {
       form.dataset.contactSent = "1";
       try {
         const po = new PerformanceObserver((list) => {
-          if (list.getEntries().some((en) => /facebook\.com\/tr/.test(en.name) && /ev=Contact/.test(en.name))) {
+          if (list.getEntries().some((en) => /facebook\.com\/tr/.test(en.name) && new RegExp("ev=" + pixelEvent).test(en.name))) {
             po.disconnect();
             goToWhatsApp();
           }
         });
         po.observe({ type: "resource" });
       } catch (err) { /* דפדפן ישן: נשען על הטיימר */ }
-      window.fbq("track", "Contact");
+      window.fbq("track", pixelEvent);
       setTimeout(goToWhatsApp, 700);
     } else {
       goToWhatsApp();
