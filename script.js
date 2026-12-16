@@ -210,22 +210,29 @@ if (form) {
     const consentInput = form.elements.consent;
 
     const name = nameInput.value.trim();
+    const lastInput = form.elements.lastname; // רק בדף הפרטים (pratim.html)
+    const last = lastInput ? lastInput.value.trim() : "";
+    const lastBad = lastInput ? last.length < 2 : false;
     const phone = normalizePhone(phoneInput.value);
     const nameBad = name.length < 2;
     const phoneBad = !/^05\d{8}$/.test(phone);
     const consentBad = !consentInput.checked;
 
     setError(nameInput, document.getElementById("err-name"), nameBad);
+    if (lastInput) setError(lastInput, document.getElementById("err-lastname"), lastBad);
     setError(phoneInput, document.getElementById("err-phone"), phoneBad);
     setError(consentInput, document.getElementById("err-consent"), consentBad);
 
     if (nameBad) return nameInput.focus();
+    if (lastBad) return lastInput.focus();
     if (phoneBad) return phoneInput.focus();
     if (consentBad) return consentInput.focus();
 
-    const message =
-      `היי אירן, השארתי פרטים בדף ואני רוצה מקום במחזור הקרוב של אתגר 10 הימים. ` +
-      `שמי ${name}, הטלפון שלי ${phone}.`;
+    // בדף הפרטים ההודעה מגיעה מ-data-wa-message, ואחריה השם המלא והטלפון
+    const message = form.dataset.waMessage
+      ? `${form.dataset.waMessage}\nשמי ${name} ${last}, הטלפון שלי ${phone}.`
+      : `היי אירן, השארתי פרטים בדף ואני רוצה מקום במחזור הקרוב של אתגר 10 הימים. ` +
+        `שמי ${name}, הטלפון שלי ${phone}.`;
 
     const base = CONFIG.whatsappNumber ? `https://wa.me/${CONFIG.whatsappNumber}` : "https://wa.me/";
     const url = `${base}?text=${encodeURIComponent(message)}`;
